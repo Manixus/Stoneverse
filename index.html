@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stoneverse - Site Officiel</title>
+    <!-- Font Awesome pour les icônes vectorielles YouTube et Discord -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ==========================================
+           CSS RESET & BASE - STYLE RETRO
+           ========================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #121212;
+            color: #ccc;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        a {
+            color: #2b7bb9;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        p { margin-bottom: 12px; }
+
+        /* HEADER / NAVBAR */
+        header {
+            background: #1e1e1e url('https://stoneverse-placeholder.com/dirt.png') repeat;
+            border-bottom: 2px solid #333;
+            padding: 12px 0;
+            box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .header-container {
+            width: 960px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .site-logo {
+            height: 42px;
+            width: auto;
+            display: block;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            font-weight: bold;
+            font-size: 14px;
+            text-shadow: 1px 1px 2px #000;
+            padding: 4px 8px;
+            border-radius: 3px;
+        }
+
+        nav ul li a.active, nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            text-decoration: none;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .lang-select {
+            background-color: #0c0c0c;
+            color: #2b7bb9;
+            border: 1px solid #333;
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .user-auth {
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        .user-auth a {
+            color: #2b7bb9;
+            font-weight: bold;
+        }
+
+        .logged-user {
+            color: #2ecc71;
+            font-weight: bold;
+        }
+
+        /* MAIN CONTAINER & PAGES */
+        .main-container {
+            width: 960px;
+            margin: 30px auto;
+            min-height: 500px;
+        }
+
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        h1.page-title {
+            color: #fff;
+            font-size: 24px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px #000;
+        }
+
+        h2 {
+            color: #ddd;
+            font-size: 18px;
+            margin: 20px 0 10px 0;
+        }
+
+        /* BOUTON VINTAGE */
+        .btn-play {
+            display: inline-block;
+            width: 260px;
+            padding: 12px 0;
+            background: linear-gradient(to bottom, #e67e22 0%, #d35400 100%);
+            color: #fff;
+            font-size: 22px;
+            font-weight: bold;
+            text-align: center;
+            text-shadow: 1px 1px 2px #000;
+            border: 1px solid #a04000;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.3);
+            cursor: pointer;
+            text-decoration: none;
+            margin-bottom: 15px;
+        }
+
+        .btn-play:hover {
+            background: linear-gradient(to bottom, #f39c12 0%, #e67e22 100%);
+            text-decoration: none;
+        }
+
+        /* PAGE 1: HOME */
+        .hero-section {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .hero-media {
+            width: 620px;
+            height: 350px;
+            background-color: #000;
+            border: 2px solid #333;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.9);
+            overflow: hidden;
+        }
+
+        .hero-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-sidebar {
+            width: 320px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* PREVIEW DE HELLO.PNG */
+        .hero-hello-preview {
+            width: 100%;
+            border: 2px solid #333;
+            margin-bottom: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.8);
+            border-radius: 4px;
+            overflow: hidden;
+            background-color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-hello-preview img {
+            width: 100%;
+            height: auto;
+            max-height: 220px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .play-links {
+            font-size: 12px;
+            color: #888;
+            line-height: 1.6;
+        }
+
+        .description-text {
+            margin-top: 15px;
+            color: #aaa;
+            font-size: 12px;
+            line-height: 1.5;
+            border-top: 1px solid #222;
+            padding-top: 15px;
+        }
+
+        /* SECTION RÉSEAUX SOCIAUX */
+        .columns-section {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+            border-top: 1px solid #222;
+            padding-top: 25px;
+        }
+
+        .column { flex: 1; }
+
+        .column-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .column-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 20px;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+        }
+
+        .column-title {
+            font-size: 16px;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        /* FEATURES & ABOUT GRID */
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .feature-box {
+            background-color: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            padding: 15px;
+            border-radius: 4px;
+        }
+
+        .feature-box h3 {
+            color: #2b7bb9;
+            margin-bottom: 8px;
+        }
+
+        /* FORMULAIRES */
+        .form-container {
+            width: 400px;
+            background-color: #181818;
+            border: 1px solid #2a2a2a;
+            padding: 25px;
+            margin: 0 auto;
+            border-radius: 4px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #aaa;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 8px;
+            background-color: #0c0c0c;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 3px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 10px;
+            background: #2b7bb9;
+            border: none;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .btn-submit:hover { background: #1f6396; }
+
+        .auth-error {
+            color: #e74c3c;
+            background-color: rgba(231, 76, 60, 0.1);
+            border: 1px solid #e74c3c;
+            padding: 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #444;
+            font-size: 11px;
+            border-top: 1px solid #1a1a1a;
+            margin-top: 50px;
+        }
+
+        footer a { color: #555; }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR / HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <a onclick="showPage('home')"><img src="logo.png" alt="Stoneverse Logo" class="site-logo"></a>
+                <nav>
+                    <ul>
+                        <li><a id="nav-home" class="active" onclick="showPage('home')" data-i18n="nav_home">Accueil</a></li>
+                        <li><a id="nav-game" onclick="showPage('game')" data-i18n="nav_game">Jeu</a></li>
+                        <li><a id="nav-about" onclick="showPage('about')" data-i18n="nav_about">À propos</a></li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <div class="header-right">
+                <!-- SÉLECTEUR DE LANGUE -->
+                <select class="lang-select" onchange="changeLanguage(this.value)">
+                    <option value="fr" selected>FR</option>
+                    <option value="en">EN</option>
+                    <option value="es">ES</option>
+                    <option value="de">DE</option>
+                </select>
+
+                <!-- SECTION COMPTE DYNAMIQUE -->
+                <div class="user-auth" id="auth-nav-container">
+                    <span id="auth-logged-out">
+                        <a onclick="showPage('login')" data-i18n="auth_login">Connexion</a> | <a onclick="showPage('register')" data-i18n="auth_register">S'inscrire</a>
+                    </span>
+                    <span id="auth-logged-in" style="display: none;">
+                        <span data-i18n="logged_as">Connecté en tant que</span> <span id="username-display" class="logged-user"></span> | <a onclick="logoutUser()" data-i18n="auth_logout">Déconnexion</a>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <div class="main-container">
+        
+        <!-- PAGE 1 : ACCUEIL -->
+        <div id="page-home" class="page-content active">
+            <div class="hero-section">
+                <div class="hero-media">
+                    <img src="https://picsum.photos/620/350?grayscale" alt="Stoneverse Preview">
+                </div>
+
+                <div class="hero-sidebar">
+                    <div class="hero-hello-preview">
+                        <img src="hello.png" alt="Stoneverse Hello Blocks Preview">
+                    </div>
+
+                    <a onclick="showPage('game')" class="btn-play" data-i18n="btn_play">Jouer !</a>
+                    <div class="play-links">
+                        <strong data-i18n="play_stoneverse">Jouer à Stoneverse</strong><br>
+                        <span data-i18n="in_browser">Sur navigateur</span> | <a onclick="showPage('game')" data-i18n="download">Télécharger</a><br><br>
+                        <a onclick="showPage('game')" data-i18n="singleplayer">Solo</a> | <a onclick="showPage('game')" data-i18n="multiplayer">Multijoueur</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TEXTE EXACT DEMANDÉ -->
+            <p class="description-text" data-i18n="home_desc">
+                Stoneverse est un jeu sandbox ou la seul limite est ton imagination.
+            </p>
+
+            <!-- SECTION YOUTUBE & DISCORD -->
+            <div class="columns-section">
+                <!-- COLONNE YOUTUBE -->
+                <div class="column">
+                    <div class="column-header">
+                        <div class="column-icon" style="background-color: #FF0000;">
+                            <i class="fa-brands fa-youtube"></i>
+                        </div>
+                        <div class="column-title">YouTube / @Stoneverses</div>
+                    </div>
+                    <p style="color: #888;">
+                        <span data-i18n="yt_desc">Découvrez les bandes-annonces, devlogs et vidéos officielles sur notre chaîne :</span> 
+                        <a href="https://Youtube.com/@Stoneverses" target="_blank" rel="noopener">youtube.com/@Stoneverses</a>.
+                    </p>
+                </div>
+
+                <!-- COLONNE DISCORD -->
+                <div class="column">
+                    <div class="column-header">
+                        <div class="column-icon" style="background-color: #5865F2;">
+                            <i class="fa-brands fa-discord"></i>
+                        </div>
+                        <div class="column-title" data-i18n="discord_title">Discord Officiel</div>
+                    </div>
+                    <p style="color: #888;">
+                        <span data-i18n="discord_desc">Rejoignez notre communauté en ligne pour discuter et partager vos créations :</span> 
+                        <a href="https://discord.gg/NDDyHqmqhk" target="_blank" rel="noopener">discord.gg/NDDyHqmqhk</a>.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 2 : JEU -->
+        <div id="page-game" class="page-content">
+            <h1 class="page-title" data-i18n="game_title">À propos du Gameplay de Stoneverse</h1>
+            <p data-i18n="game_intro">Stoneverse est un jeu vidéo bac à sable développé par Motus Studios. Le monde est constitué de blocs en 3D représentant divers matériaux que vous pouvez miner et assembler.</p>
+            
+            <div style="text-align: center; margin: 30px 0;">
+                <a href="#" class="btn-play" data-i18n="btn_download">Télécharger le Launcher v1.0</a>
+                <p style="color: #666; font-size: 11px;" data-i18n="download_info">Disponible sur Windows, Mac et Linux (Java requis)</p>
+            </div>
+
+            <h2 data-i18n="main_features">Fonctionnalités principales</h2>
+            <div class="features-grid">
+                <div class="feature-box">
+                    <h3 data-i18n="feat_survival_title">Mode Survie</h3>
+                    <p data-i18n="feat_survival_desc">Explorez un monde infini, récoltez des ressources et défendez-vous contre les créatures de la nuit.</p>
+                </div>
+                <div class="feature-box">
+                    <h3 data-i18n="feat_creative_title">Mode Créatif</h3>
+                    <p data-i18n="feat_creative_desc">Ressources illimitées et capacité de voler pour laisser libre cours à votre imagination.</p>
+                </div>
+                <div class="feature-box">
+                    <h3 data-i18n="feat_multi_title">Multijoueur</h3>
+                    <p data-i18n="feat_multi_desc">Rejoignez vos amis sur des serveurs personnalisés et construisez des villes entières ensemble.</p>
+                </div>
+                <div class="feature-box">
+                    <h3 data-i18n="feat_updates_title">Mises à jour gratuites</h3>
+                    <p data-i18n="feat_updates_desc">Motus Studios améliore continuellement Stoneverse avec du nouveau contenu régulier.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 3 : À PROPOS -->
+        <div id="page-about" class="page-content">
+            <h1 class="page-title" data-i18n="about_title">À propos de Motus Studios & Stoneverse</h1>
+            <p data-i18n="about_intro">Motus Studios est un studio de développement indépendant composé d'un unique membre, MrAnix, dédié à la création d'expériences bac à sable créatives.</p>
+
+            <h2 data-i18n="our_story_title">Histoire du Développeur Solo</h2>
+            <p data-i18n="our_story_desc">Animé par la passion du voxel et de la liberté de jeu, MrAnix a conçu, codé et créé Stoneverse de A à Z pour combiner exploration, survie et construction infinie.</p>
+
+            <div class="features-grid" style="margin-top: 25px;">
+                <div class="feature-box">
+                    <h3 data-i18n="about_box1_title">Développement en solo</h3>
+                    <p data-i18n="about_box1_desc">Chaque ligne de code, graphisme et mise à jour de Stoneverse est entièrement réalisé par MrAnix.</p>
+                </div>
+                <div class="feature-box">
+                    <h3 data-i18n="about_box2_title">Vision Multiplateforme</h3>
+                    <p data-i18n="about_box2_desc">Jouez n'importe où, sur navigateur ou via notre launcher de jeu léger.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 4 : CONNEXION -->
+        <div id="page-login" class="page-content">
+            <h1 class="page-title" style="text-align: center;" data-i18n="login_title">Connexion</h1>
+            <div class="form-container">
+                <div id="login-error" class="auth-error"></div>
+                <form onsubmit="event.preventDefault(); window.loginUser();">
+                    <div class="form-group">
+                        <label data-i18n="form_email">Adresse Email :</label>
+                        <input type="email" id="login-email" placeholder="exemple@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="form_password">Mot de passe :</label>
+                        <input type="password" id="login-password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-submit" data-i18n="btn_login">Se connecter</button>
+                </form>
+                <p style="margin-top: 15px; text-align: center; font-size: 11px;">
+                    <a onclick="showPage('register')" data-i18n="no_account">Pas encore de compte ? S'inscrire</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- PAGE 5 : INSCRIPTION -->
+        <div id="page-register" class="page-content">
+            <h1 class="page-title" style="text-align: center;" data-i18n="register_title">Créer un compte Stoneverse</h1>
+            <div class="form-container">
+                <div id="register-error" class="auth-error"></div>
+                <form onsubmit="event.preventDefault(); window.registerUser();">
+                    <div class="form-group">
+                        <label data-i18n="form_username">Pseudo Joueur :</label>
+                        <input type="text" id="reg-username" placeholder="Pseudo en jeu" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="form_email">Adresse Email :</label>
+                        <input type="email" id="reg-email" placeholder="exemple@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="form_password">Mot de passe :</label>
+                        <input type="password" id="reg-password" placeholder="Au moins 6 caractères" required minlength="6">
+                    </div>
+                    <button type="submit" class="btn-submit" data-i18n="btn_register">Créer mon compte</button>
+                </form>
+                <p style="margin-top: 15px; text-align: center; font-size: 11px;">
+                    <a onclick="showPage('login')" data-i18n="has_account">Déjà inscrit ? Se connecter</a>
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER AVEC DATES EXACTES (2025-2026) -->
+    <footer>
+        Motus Studios &copy; 2025-2026 "Stoneverse" <span data-i18n="footer_rights">est une marque déposée de Motus Studios —</span> <a href="#" data-i18n="terms">Conditions d'utilisation</a>
+    </footer>
+
+    <!-- DICTIONNAIRE DE TRADUCTION MULTILINGUE -->
+    <script>
+        const translations = {
+            fr: {
+                nav_home: "Accueil",
+                nav_game: "Jeu",
+                nav_about: "À propos",
+                auth_login: "Connexion",
+                auth_register: "S'inscrire",
+                auth_logout: "Déconnexion",
+                logged_as: "Connecté en tant que",
+                btn_play: "Jouer !",
+                play_stoneverse: "Jouer à Stoneverse",
+                in_browser: "Sur navigateur",
+                download: "Télécharger",
+                singleplayer: "Solo",
+                multiplayer: "Multijoueur",
+                home_desc: "Stoneverse est un jeu sandbox ou la seul limite est ton imagination.",
+                yt_desc: "Découvrez les bandes-annonces, devlogs et vidéos officielles sur notre chaîne :",
+                discord_title: "Discord Officiel",
+                discord_desc: "Rejoignez notre communauté en ligne pour discuter et partager vos créations :",
+                game_title: "À propos du Gameplay",
+                game_intro: "Stoneverse est un jeu bac à sable développé par Motus Studios. Le monde est constitué de blocs en 3D représentant divers matériaux que vous pouvez miner et assembler.",
+                btn_download: "Télécharger le Launcher v1.0",
+                download_info: "Disponible sur Windows, Mac et Linux (Java requis)",
+                main_features: "Fonctionnalités principales",
+                feat_survival_title: "Mode Survie",
+                feat_survival_desc: "Explorez un monde infini, récoltez des ressources et défendez-vous contre les créatures de la nuit.",
+                feat_creative_title: "Mode Créatif",
+                feat_creative_desc: "Ressources illimitées et capacité de voler pour laisser libre cours à votre imagination.",
+                feat_multi_title: "Multijoueur",
+                feat_multi_desc: "Rejoignez vos amis sur des serveurs personnalisés et construisez des villes entières ensemble.",
+                feat_updates_title: "Mises à jour gratuites",
+                feat_updates_desc: "Motus Studios améliore continuellement Stoneverse avec du nouveau contenu régulier.",
+                about_title: "À propos de Motus Studios & Stoneverse",
+                about_intro: "Motus Studios est un studio de développement indépendant composé d'un unique membre, MrAnix, dédié à la création d'expériences bac à sable créatives.",
+                our_story_title: "Développeur Solo",
+                our_story_desc: "Animé par la passion du voxel et de la liberté de jeu, MrAnix a conçu, codé et créé Stoneverse de A à Z pour combiner exploration, survie et construction.",
+                about_box1_title: "Développement en solo",
+                about_box1_desc: "Chaque ligne de code, graphisme et mise à jour de Stoneverse est entièrement réalisé par MrAnix.",
+                about_box2_title: "Vision Multiplateforme",
+                about_box2_desc: "Jouez n'importe où, sur navigateur ou via notre launcher de jeu léger.",
+                login_title: "Connexion",
+                register_title: "Créer un compte Stoneverse",
+                form_email: "Adresse Email :",
+                form_password: "Mot de passe :",
+                form_username: "Pseudo Joueur :",
+                btn_login: "Se connecter",
+                btn_register: "Créer mon compte",
+                no_account: "Pas encore de compte ? S'inscrire",
+                has_account: "Déjà inscrit ? Se connecter",
+                footer_rights: "est une marque déposée de Motus Studios —",
+                terms: "Conditions d'utilisation"
+            },
+            en: {
+                nav_home: "Home",
+                nav_game: "Game",
+                nav_about: "About",
+                auth_login: "Log in",
+                auth_register: "Register",
+                auth_logout: "Log out",
+                logged_as: "Logged in as",
+                btn_play: "Play Now!",
+                play_stoneverse: "Play Stoneverse",
+                in_browser: "In browser",
+                download: "Download",
+                singleplayer: "Single player",
+                multiplayer: "Multi player",
+                home_desc: "Stoneverse is a sandbox game where your imagination is the only limit.",
+                yt_desc: "Check out trailers, devlogs, and official community videos on our channel:",
+                discord_title: "Official Discord",
+                discord_desc: "Join our online community to chat, share your creations, and find other players:",
+                game_title: "About Stoneverse Gameplay",
+                game_intro: "Stoneverse is a sandbox video game developed by Motus Studios. The world is made of 3D blocks representing various materials that players can mine and assemble.",
+                btn_download: "Download Launcher v1.0",
+                download_info: "Available on Windows, Mac, and Linux (Java required)",
+                main_features: "Main Features",
+                feat_survival_title: "Survival Mode",
+                feat_survival_desc: "Explore an endless world, gather resources, and defend yourself against creatures of the night.",
+                feat_creative_title: "Creative Mode",
+                feat_creative_desc: "Unlimited resources and flying capability to unleash your imagination without limits.",
+                feat_multi_title: "Multiplayer",
+                feat_multi_desc: "Join your friends on custom servers and build entire cities together.",
+                feat_updates_title: "Free Updates",
+                feat_updates_desc: "Motus Studios continuously improves Stoneverse with fresh new regular updates.",
+                about_title: "About Motus Studios & Stoneverse",
+                about_intro: "Motus Studios is a solo independent game development studio led solely by MrAnix, dedicated to crafting creative sandbox experiences for players around the world.",
+                our_story_title: "Solo Developer Story",
+                our_story_desc: "Driven by a passion for voxel graphics and complete player freedom, MrAnix single-handedly designed, coded, and created Stoneverse from scratch to combine exploration, survival, and infinite building.",
+                about_box1_title: "Solo Development",
+                about_box1_desc: "Every line of code, game design decision, and update for Stoneverse is crafted entirely by MrAnix.",
+                about_box2_title: "Cross-Platform Vision",
+                about_box2_desc: "Play anywhere, whether on browser or through our lightweight desktop client launcher.",
+                login_title: "Log In",
+                register_title: "Create a Stoneverse Account",
+                form_email: "Email Address:",
+                form_password: "Password:",
+                form_username: "Player Username:",
+                btn_login: "Log In",
+                btn_register: "Create Account",
+                no_account: "Don't have an account? Register",
+                has_account: "Already registered? Log in",
+                footer_rights: "is a trademark of Motus Studios —",
+                terms: "Terms of Use"
+            },
+            es: {
+                nav_home: "Inicio",
+                nav_game: "Juego",
+                nav_about: "Acerca de",
+                auth_login: "Iniciar sesión",
+                auth_register: "Registrarse",
+                auth_logout: "Cerrar sesión",
+                logged_as: "Conectado como",
+                btn_play: "¡Jugar ahora!",
+                play_stoneverse: "Jugar Stoneverse",
+                in_browser: "En navegador",
+                download: "Descargar",
+                singleplayer: "Un jugador",
+                multiplayer: "Multijugador",
+                home_desc: "Stoneverse es un juego sandbox donde el único límite es tu imaginación.",
+                yt_desc: "Mira tráilers, devlogs y videos oficiales en nuestro canal:",
+                discord_title: "Discord Oficial",
+                discord_desc: "Únete a nuestra comunidad en línea para chatear y compartir tus creaciones:",
+                game_title: "Acerca de la jugabilidad",
+                game_intro: "Stoneverse es un juego sandbox desarrollado por Motus Studios. El mundo está hecho de bloques 3D que representan varios materiales para minar y construir.",
+                btn_download: "Descargar Launcher v1.0",
+                download_info: "Disponible en Windows, Mac y Linux (Requiere Java)",
+                main_features: "Características principales",
+                feat_survival_title: "Modo Supervivencia",
+                feat_survival_desc: "Explora un mundo infinito, recolecta recursos y defiéndete de las criaturas de la noche.",
+                feat_creative_title: "Modo Creativo",
+                feat_creative_desc: "Recursos ilimitados y habilidad de volar para dar rienda suelta a tu imaginación.",
+                feat_multi_title: "Multijugador",
+                feat_multi_desc: "Únete a tus amigos en servidores personalizados y construyan ciudades juntos.",
+                feat_updates_title: "Actualizaciones gratis",
+                feat_updates_desc: "Motus Studios mejora continuamente Stoneverse con nuevo contenido regular.",
+                about_title: "Acerca de Motus Studios y Stoneverse",
+                about_intro: "Motus Studios es un estudio independiente compuesto por un único miembro, MrAnix, dedicado a crear experiencias sandbox creativas.",
+                our_story_title: "Desarrollador Solo",
+                our_story_desc: "Impulsado por la pasión por los gráficos vóxel y la libertad del jugador, MrAnix diseñó y programó Stoneverse desde cero.",
+                about_box1_title: "Desarrollo individual",
+                about_box1_desc: "Cada línea de código y actualización de Stoneverse es creada enteramente por MrAnix.",
+                about_box2_title: "Visión Multiplataforma",
+                about_box2_desc: "Juega en cualquier lugar, ya sea en el navegador o mediante nuestro lanzador ligero.",
+                login_title: "Iniciar sesión",
+                register_title: "Crear una cuenta de Stoneverse",
+                form_email: "Correo electrónico:",
+                form_password: "Contraseña:",
+                form_username: "Nombre de usuario:",
+                btn_login: "Iniciar sesión",
+                btn_register: "Crear cuenta",
+                no_account: "¿No tienes una cuenta? Regístrate",
+                has_account: "¿Ya estás registrado? Inicia sesión",
+                footer_rights: "es una marca registrada de Motus Studios —",
+                terms: "Términos de uso"
+            },
+            de: {
+                nav_home: "Startseite",
+                nav_game: "Spiel",
+                nav_about: "Über uns",
+                auth_login: "Anmelden",
+                auth_register: "Registrieren",
+                auth_logout: "Abmelden",
+                logged_as: "Angemeldet als",
+                btn_play: "Jetzt spielen!",
+                play_stoneverse: "Stoneverse spielen",
+                in_browser: "Im Browser",
+                download: "Herunterladen",
+                singleplayer: "Einzelspieler",
+                multiplayer: "Mehrspieler",
+                home_desc: "Stoneverse ist ein Sandbox-Spiel, bei dem deine Fantasie die einzige Grenze ist.",
+                yt_desc: "Sieh dir Trailer, Devlogs und offizielle Videos auf unserem Kanal an:",
+                discord_title: "Offizieller Discord",
+                discord_desc: "Tritt unserer Online-Community bei, um zu chatten und deine Kreationen zu teilen:",
+                game_title: "Über das Gameplay",
+                game_intro: "Stoneverse ist ein Sandbox-Spiel von Motus Studios. Die Welt besteht aus 3D-Blöcken aus verschiedenen Materialien zum Abbauen und Bauen.",
+                btn_download: "Launcher v1.0 herunterladen",
+                download_info: "Verfügbar für Windows, Mac und Linux (Java erforderlich)",
+                main_features: "Hauptmerkmale",
+                feat_survival_title: "Überlebensmodus",
+                feat_survival_desc: "Erkunde eine unendliche Welt, sammle Ressourcen und verteidige dich gegen Kreaturen der Nacht.",
+                feat_creative_title: "Kreativmodus",
+                feat_creative_desc: "Unbegrenzte Ressourcen und Flugfähigkeit, um deiner Fantasie freien Lauf zu lassen.",
+                feat_multi_title: "Mehrspieler",
+                feat_multi_desc: "Schließe dich deinen Freunden auf eigenen Servern an und baut gemeinsam Städte.",
+                feat_updates_title: "Kostenlose Updates",
+                feat_updates_desc: "Motus Studios verbessert Stoneverse kontinuierlich mit neuen Inhalten.",
+                about_title: "Über Motus Studios & Stoneverse",
+                about_intro: "Motus Studios ist ein Ein-Mann-Entwicklerstudio von MrAnix, das kreative Sandbox-Erlebnisse entwickelt.",
+                our_story_title: "Solo-Entwickler",
+                our_story_desc: "Angetrieben von der Leidenschaft für Voxel-Grafik hat MrAnix Stoneverse komplett alleine von Grund auf entwickelt.",
+                about_box1_title: "Einzelentwicklung",
+                about_box1_desc: "Jede Zeile Code und jedes Update für Stoneverse stammt komplett von MrAnix.",
+                about_box2_title: "Multi-Plattform-Vision",
+                about_box2_desc: "Spiele überall, ob im Browser oder über unseren schlanken Client-Launcher.",
+                login_title: "Anmelden",
+                register_title: "Stoneverse-Konto erstellen",
+                form_email: "E-Mail-Adresse:",
+                form_password: "Passwort:",
+                form_username: "Benutzername:",
+                btn_login: "Anmelden",
+                btn_register: "Konto erstellen",
+                no_account: "Noch kein Konto? Registrieren",
+                has_account: "Bereits registriert? Anmelden",
+                footer_rights: "ist eine eingetragene Marke von Motus Studios —",
+                terms: "Nutzungsbedingungen"
+            }
+        };
+
+        window.changeLanguage = function(lang) {
+            if (!translations[lang]) return;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+            document.documentElement.lang = lang;
+        };
+
+        // GESTION DE NAVIGATION
+        window.showPage = function(pageId) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('nav ul li a').forEach(a => a.classList.remove('active'));
+
+            const targetPage = document.getElementById('page-' + pageId);
+            if (targetPage) targetPage.classList.add('active');
+
+            const targetNav = document.getElementById('nav-' + pageId);
+            if (targetNav) targetNav.classList.add('active');
+
+            window.scrollTo(0, 0);
+        };
+    </script>
+
+    <!-- SDK FIREBASE ET FONCTIONS DE CONNEXION CORRIGÉES -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { 
+            getAuth, 
+            createUserWithEmailAndPassword, 
+            signInWithEmailAndPassword, 
+            signOut, 
+            onAuthStateChanged 
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { 
+            getFirestore, 
+            doc, 
+            setDoc, 
+            getDoc 
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // Configuration Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyCu-UCKnQK4Kk3uTBX9uV8_aXcec1LHnec",
+            authDomain: "stoneverse-4d86a.firebaseapp.com",
+            projectId: "stoneverse-4d86a",
+            storageBucket: "stoneverse-4d86a.firebasestorage.app",
+            messagingSenderId: "338151454080",
+            appId: "1:338151454080:web:799c12843cffc754c3fd65",
+            measurementId: "G-DSX7L3NGYB"
+        };
+
+        // Initialisation de Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // ÉCOUTEUR EN TEMPS RÉEL DE L'ÉTAT DE CONNEXION
+        onAuthStateChanged(auth, async (user) => {
+            const loggedOutNav = document.getElementById('auth-logged-out');
+            const loggedInNav = document.getElementById('auth-logged-in');
+            const usernameDisplay = document.getElementById('username-display');
+
+            if (user) {
+                try {
+                    const userDocRef = doc(db, "users", user.uid);
+                    const userDoc = await getDoc(userDocRef);
+
+                    if (userDoc.exists()) {
+                        usernameDisplay.textContent = userDoc.data().username;
+                    } else {
+                        usernameDisplay.textContent = user.email.split('@')[0];
+                    }
+                } catch(e) {
+                    usernameDisplay.textContent = user.email.split('@')[0];
+                }
+
+                loggedOutNav.style.display = 'none';
+                loggedInNav.style.display = 'inline';
+            } else {
+                loggedOutNav.style.display = 'inline';
+                loggedInNav.style.display = 'none';
+            }
+        });
+
+        // FONCTION DE CRÉATION DE COMPTE (REGISTER)
+        window.registerUser = async function() {
+            const username = document.getElementById('reg-username').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const password = document.getElementById('reg-password').value;
+            const errorBox = document.getElementById('register-error');
+
+            errorBox.style.display = 'none';
+
+            if(!username || !email || !password) {
+                errorBox.textContent = "Veuillez remplir tous les champs.";
+                errorBox.style.display = 'block';
+                return;
+            }
+
+            try {
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+
+                // Sauvegarde du pseudo en base Firestore
+                await setDoc(doc(db, "users", user.uid), {
+                    username: username,
+                    email: email,
+                    createdAt: new Date().toISOString()
+                });
+
+                window.showPage('home');
+            } catch (error) {
+                let msg = "Erreur lors de l'inscription.";
+                if(error.code === 'auth/email-already-in-use') msg = "Cet email est déjà utilisé.";
+                else if(error.code === 'auth/weak-password') msg = "Le mot de passe doit faire au moins 6 caractères.";
+                else if(error.code === 'auth/invalid-email') msg = "Adresse email invalide.";
+                
+                errorBox.textContent = msg;
+                errorBox.style.display = 'block';
+            }
+        };
+
+        // FONCTION DE CONNEXION (LOGIN)
+        window.loginUser = async function() {
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            const errorBox = document.getElementById('login-error');
+
+            errorBox.style.display = 'none';
+
+            if(!email || !password) {
+                errorBox.textContent = "Veuillez remplir votre email et mot de passe.";
+                errorBox.style.display = 'block';
+                return;
+            }
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                window.showPage('home');
+            } catch (error) {
+                let msg = "Identifiants incorrects.";
+                if(error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+                    msg = "Email ou mot de passe incorrect.";
+                } else if(error.code === 'auth/invalid-email') {
+                    msg = "Adresse email non valide.";
+                }
+
+                errorBox.textContent = msg;
+                errorBox.style.display = 'block';
+            }
+        };
+
+        // FONCTION DE DÉCONNEXION (LOGOUT)
+        window.logoutUser = async function() {
+            try {
+                await signOut(auth);
+                window.showPage('home');
+            } catch(e) {
+                console.error("Erreur déconnexion:", e);
+            }
+        };
+    </script>
+</body>
+</html>
